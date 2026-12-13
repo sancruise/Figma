@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 - Registered</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>You're in!</h1>
+    <p>Your registration is confirmed.</p>
+    <div class="summary" id="summary"></div>
+    <a class="btn" href="index.html">&larr; Back to Home</a>
+  </div>
+
+  <script>
+    let data = null;
+    try { data = JSON.parse(sessionStorage.getItem('reg')); } catch (e) {}
+
+    const box = document.getElementById('summary');
+    if (data) {
+      [['Name', data.name], ['Reg No', data.regno], ['Email', data.email], ['Event', data.event]]
+        .forEach(function (row) {
+          const p = document.createElement('p');
+          const b = document.createElement('strong');
+          b.textContent = row[0] + ': ';
+          p.appendChild(b);
+          p.appendChild(document.createTextNode(row[1]));
+          box.appendChild(p);
+        });
+    } else {
+      box.textContent = 'No registration found. Please register first.';
+    }
+  </script>
+</body>
+</html>

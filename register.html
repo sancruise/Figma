@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 - Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form class="card" id="regForm" novalidate>
+    <h2>REGISTER HERE</h2>
+    <p>Reserve your seat for TechFest 2026</p>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Full name">
+    <div class="error" id="nameErr"></div>
+
+    <label for="regno">Register Number</label>
+    <input type="text" id="regno" placeholder="Reg No">
+    <div class="error" id="regnoErr"></div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="you@example.com">
+    <div class="error" id="emailErr"></div>
+
+    <label for="event">Event</label>
+    <select id="event">
+      <option>Hackathon</option>
+      <option>Paper Presentation</option>
+      <option>Quiz</option>
+      <option>UI/UX Design Challenge</option>
+    </select>
+
+    <button type="submit" class="btn">ENTER &rarr;</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('regForm');
+
+    // clear an error as soon as the user edits that field
+    [['name', 'nameErr'], ['regno', 'regnoErr'], ['email', 'emailErr']].forEach(function (pair) {
+      document.getElementById(pair[0]).addEventListener('input', function () {
+        document.getElementById(pair[1]).textContent = '';
+      });
+    });
+
+    function setError(id, msg) {
+      document.getElementById(id).textContent = msg;
+      return msg === '';
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const regno = document.getElementById('regno').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const event = document.getElementById('event').value;
+
+      const okName = setError('nameErr', name ? '' : 'Name is required');
+      const okReg = setError('regnoErr', regno ? '' : 'Register number is required');
+      const okEmail = setError('emailErr', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? '' : 'Enter a valid email');
+
+      if (okName && okReg && okEmail) {
+        sessionStorage.setItem('reg', JSON.stringify({ name, regno, email, event }));
+        window.location.href = 'success.html';
+      }
+    });
+  </script>
+</body>
+</html>
